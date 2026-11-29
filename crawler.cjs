@@ -5656,24 +5656,27 @@ var PromptLibraryParser = class _PromptLibraryParser {
     }
     return payload;
   }
+  /**
+   * The page's prompt records. They used to be one `"prompts":[…]` array; measured on
+   * 2026-11-29, the Seedance 2.0 and Grok Imagine pages carry them as `"all":[…]` (the newest
+   * twelve, beside `"total"`) and `"trending":[…]` instead, next to an `"allCategories":[…]`
+   * whose records have ids and titles too. The largest `prompts` array is taken as before;
+   * failing that, the `all` and `trending` records that carry a prompt, `all` first.
+   */
   extractPromptsArray(payload) {
-    const marker = '"prompts":[';
-    let searchStart = 0;
-    let bestCandidate = [];
-    for (; ; ) {
-      const index = payload.indexOf(marker, searchStart);
-      if (index === -1) break;
-      const start = index + '"prompts":'.length;
-      const arrayText = this.extractBalancedSection(payload, start, "[", "]");
-      try {
-        const decoded = JSON.parse(arrayText);
-        if (Array.isArray(decoded)) {
-          const candidate = decoded.filter(isRecord2);
-          if (candidate.length > bestCandidate.length) bestCandidate = candidate;
-        }
-      } catch {
+    const bestCandidate = this.recordArrays(payload, "prompts").reduce(
+      (best, candidate) => candidate.length > best.length ? candidate : best,
+      []
+    );
+    if (bestCandidate.length === 0) {
+      const seen = /* @__PURE__ */ new Set();
+      for (const record2 of [...this.recordArrays(payload, "all"), ...this.recordArrays(payload, "trending")].flat()) {
+        if (asString(record2["content"]) === null && asString(record2["prompt"]) === null) continue;
+        const id = asString(record2["id"]);
+        if (id !== null && seen.has(id)) continue;
+        if (id !== null) seen.add(id);
+        bestCandidate.push(record2);
       }
-      searchStart = start;
     }
     if (bestCandidate.length === 0) {
       throw new PromptLibraryParseException(
@@ -5681,6 +5684,24 @@ var PromptLibraryParser = class _PromptLibraryParser {
       );
     }
     return bestCandidate;
+  }
+  /** Every decodable `"<key>":[…]` array in the payload, as its object members. */
+  recordArrays(payload, key) {
+    const marker = `"${key}":[`;
+    const arrays = [];
+    let searchStart = 0;
+    for (; ; ) {
+      const index = payload.indexOf(marker, searchStart);
+      if (index === -1) break;
+      const start = index + marker.length - 1;
+      try {
+        const decoded = JSON.parse(this.extractBalancedSection(payload, start, "[", "]"));
+        if (Array.isArray(decoded)) arrays.push(decoded.filter(isRecord2));
+      } catch {
+      }
+      searchStart = start;
+    }
+    return arrays;
   }
   extractTotal(payload) {
     const values = [...payload.matchAll(/"total":(\d+)/g)].map(
@@ -6429,11 +6450,13 @@ var PromptLibrarySyncService = class {
       const rawVideoUrls = JSON.parse(await this.requestText(SEEDANCE_VIDEO_URLS_URL));
       const videoUrls = seedanceVideoUrls(rawVideoUrls);
       const githubEntries = parseSeedanceEntries(readme, videoUrls);
-      const mergedEntries = dedupeEntries([...existingEntries, ...githubEntries]);
+      const mergedEntries = mergePromptLibraryEntries({ previous: existingEntries, incoming: githubEntries, resolve: mergeGithubEntry });
+      const fetchedIds = new Set(existingEntries.map((entry) => entry.id));
+      const keepFetched = (previous, incoming) => fetchedIds.has(incoming.id) ? incoming : mergeGithubEntry(previous, incoming);
       if (mergedEntries.length <= existingEntries.length) return null;
       this.emitProgress(options, source, mergedEntries.length, positiveOrNull(bootstrap?.totalEntries ?? 0), "GitHub mirror ready");
       const expected = bootstrap?.totalEntries && bootstrap.totalEntries > 0 ? bootstrap.totalEntries : extractSeedanceTotal(readme) ?? mergedEntries.length;
-      const cache = this.mergedCache(source, options.staleCache, mergedEntries, expected, bootstrap?.fetchedAt);
+      const cache = this.mergedCache(source, options.staleCache, mergedEntries, expected, bootstrap?.fetchedAt, keepFetched);
       await this.emitCache(options, cache);
       return {
         cache,
@@ -6627,6 +6650,7 @@ function mergeGithubEntry(previous, incoming) {
     featured: (previous.featured ?? false) || (incoming.featured ?? false),
     language: previous.language ?? incoming.language,
     previewImages: dedupeStrings2([...previous.previewImages, ...incoming.previewImages]),
+    previewVideos: previous.previewVideos.length > 0 ? previous.previewVideos : incoming.previewVideos,
     tags: dedupeStrings2([...previous.tags ?? [], ...incoming.tags ?? []]),
     categorySlugs: dedupeStrings2([...previous.categorySlugs ?? [], ...incoming.categorySlugs ?? []])
   };
