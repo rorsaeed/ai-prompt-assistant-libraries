@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "model": {
+    "id": "paraphrase-multilingual-minilm-l12-v2",
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "passage_recipe": "title-description-prompt/v1",
+    "max_passage_tokens": 128,
+    "dimensions": 384,
+    "quantization": "int8",
+    "format": 1
+  },
+  "libraries": {
+    "seedance": {
+      "file": "seedance.5e3d3d911ffe.apv",
+      "sha256": "5e3d3d911ffe51f7dc292b9afcb4852bcd34577b72681ee2f47809d476e3520c",
+      "bytes": 2646126,
+      "vectors": 6438,
+      "entries": 6438,
+      "library_sha256": "bba72c8cafb7b470a4731302c205dec7f8c01ff94800fa416febb83ae62e4ecd",
+      "updated_at": "2026-11-30T10:45:08.475Z"
+    },
+    "seedance_2_5": {
+      "file": "seedance_2_5.11905b46a92d.apv",
+      "sha256": "11905b46a92d78853b608931d7148597c8d606ddccab0faa3ca992743489ba82",
+      "bytes": 1092934,
+      "vectors": 2628,
+      "entries": 2628,
+      "library_sha256": "bbd302888d17467496c78661b30df9df7d023bb6ff04b4e0a415fe7ff386cfe1",
+      "updated_at": "2026-12-04T10:01:05.988Z"
+    },
+    "grok_imagine": {
+      "file": "grok_imagine.7e84991eeef0.apv",
+      "sha256": "7e84991eeef0ed4b668e207b299b6301c61cb482ce39b0d63865cb69615757cd",
+      "bytes": 1427962,
+      "vectors": 3438,
+      "entries": 3438,
+      "library_sha256": "79fc337d332a163f3a77ef1886b4ec0e3d1dae740cf634564a5fc32243a5c888",
+      "updated_at": "2026-12-04T10:01:06.130Z"
+    },
+    "claude_opus_5_5": {
+      "file": "claude_opus_5_5.cd2853a624ac.apv",
+      "sha256": "cd2853a624acd973bb14719634b9c6cbeffd011b1ab759031a875ea56c9c259d",
+      "bytes": 349820,
+      "vectors": 834,
+      "entries": 834,
+      "library_sha256": "d6e355969fe298ef2436d07b0f7a1f05e6fd99936df26eb919cb20427a7a5a85",
+      "updated_at": "2026-11-28T09:43:31.032Z"
+    },
+    "gpt_6_astra": {
+      "file": "gpt_6_astra.8bd86b401ae1.apv",
+      "sha256": "8bd86b401ae18f7da805ca5f427f8a8fe895fa8e40ea5d0fe9ac91d5a46dca43",
+      "bytes": 275516,
+      "vectors": 663,
+      "entries": 663,
+      "library_sha256": "1d8f3e362b1818ce62be1ec255f69ebcbc50184185bc394b1506e42144ee1969",
+      "updated_at": "2026-12-04T10:01:06.179Z"
+    },
+    "nano_banana_pro": {
+      "file": "nano_banana_pro.a9824769be68.apv",
+      "sha256": "a9824769be68aa7b6a4b80779f53e25f6016b1fe18a92ffd7225e3b951d58d72",
+      "bytes": 6411585,
+      "vectors": 15324,
+      "entries": 15324,
+      "library_sha256": "db47bb10541d7a49b879a8d2dd4a31e768d12a7c98f58e5c31bab18bd028d099",
+      "updated_at": "2026-11-28T09:43:31.328Z"
+    },
+    "nano_banana_trending": {
+      "file": "nano_banana_trending.b535eba3f4b4.apv",
+      "sha256": "b535eba3f4b4f54eaa6c82bddde13aba5be6f466c0a3707ac60deb3ae8ac0248",
+      "bytes": 633729,
+      "vectors": 1446,
+      "entries": 1446,
+      "library_sha256": "b20ff9908477e976d84aace87d6f1d549a2736728cf3892762e52077122addb9",
+      "updated_at": "2026-11-27T09:55:20.225Z"
+    },
+    "gpt_image_2": {
+      "file": "gpt_image_2.67410ae3e1f4.apv",
+      "sha256": "67410ae3e1f42fc73cae796754cb1b04a704a274e2f5376b335e9c18415f6073",
+      "bytes": 7516438,
+      "vectors": 18111,
+      "entries": 18111,
+      "library_sha256": "29f780cfc79a48e3fc751344d526e189b0540fb054b96e48f3da10b2e560820c",
+      "updated_at": "2026-11-28T01:19:04.109Z"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "libraries": {
+    "seedance": {
+      "file": "seedance.bba72c8cafb7.json",
+      "sha256": "bba72c8cafb7b470a4731302c205dec7f8c01ff94800fa416febb83ae62e4ecd",
+      "bytes": 20790871,
+      "entries": 6438,
+      "total_entries": 6626,
+      "updated_at": "2026-12-05T09:33:40.565Z"
+    },
+    "seedance_2_5": {
+      "file": "seedance_2_5.bbd302888d17.json",
+      "sha256": "bbd302888d17467496c78661b30df9df7d023bb6ff04b4e0a415fe7ff386cfe1",
+      "bytes": 9418626,
+      "entries": 2628,
+      "total_entries": 2656,
+      "updated_at": "2026-12-05T09:42:41.699Z"
+    },
+    "grok_imagine": {
+      "file": "grok_imagine.79fc337d332a.json",
+      "sha256": "79fc337d332a163f3a77ef1886b4ec0e3d1dae740cf634564a5fc32243a5c888",
+      "bytes": 4966711,
+      "entries": 3438,
+      "total_entries": 3463,
+      "updated_at": "2026-12-05T09:54:25.444Z"
+    },
+    "claude_opus_5_5": {
+      "file": "claude_opus_5_5.d6e355969fe2.json",
+      "sha256": "d6e355969fe298ef2436d07b0f7a1f05e6fd99936df26eb919cb20427a7a5a85",
+      "bytes": 1474887,
+      "entries": 834,
+      "total_entries": 835,
+      "updated_at": "2026-12-05T09:57:23.620Z"
+    },
+    "gpt_6_astra": {
+      "file": "gpt_6_astra.1d8f3e362b18.json",
+      "sha256": "1d8f3e362b1818ce62be1ec255f69ebcbc50184185bc394b1506e42144ee1969",
+      "bytes": 1025672,
+      "entries": 663,
+      "total_entries": 663,
+      "updated_at": "2026-12-05T09:58:43.617Z"
+    },
+    "nano_banana_pro": {
+      "file": "nano_banana_pro.db47bb10541d.json",
+      "sha256": "db47bb10541d7a49b879a8d2dd4a31e768d12a7c98f58e5c31bab18bd028d099",
+      "bytes": 36245377,
+      "entries": 15324,
+      "total_entries": 15324,
+      "updated_at": "2026-12-05T09:58:48.823Z"
+    },
+    "nano_banana_trending": {
+      "file": "nano_banana_trending.b20ff9908477.json",
+      "sha256": "b20ff9908477e976d84aace87d6f1d549a2736728cf3892762e52077122addb9",
+      "bytes": 3151751,
+      "entries": 1446,
+      "total_entries": 1446,
+      "updated_at": "2026-12-05T09:58:49.096Z"
+    },
+    "gpt_image_2": {
+      "file": "gpt_image_2.29f780cfc79a.json",
+      "sha256": "29f780cfc79a48e3fc751344d526e189b0540fb054b96e48f3da10b2e560820c",
+      "bytes": 46402218,
+      "entries": 18111,
+      "total_entries": 18111,
+      "updated_at": "2026-12-05T09:58:56.386Z"
+    }
+  }
+}
